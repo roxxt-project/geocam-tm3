@@ -10,19 +10,25 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -62,7 +69,9 @@ private fun Context.ready(): Boolean =
         (Build.VERSION.SDK_INT > Build.VERSION_CODES.P || has(Manifest.permission.WRITE_EXTERNAL_STORAGE))
 
 @Composable
-fun GeoCamApp() {
+fun GeoCamApp(
+    onRegisterVolumeShutter: (((() -> Boolean)?) -> Unit) = {},
+) {
     val context = LocalContext.current
     var ready by remember { mutableStateOf(context.ready()) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -70,11 +79,10 @@ fun GeoCamApp() {
     }
 
     LaunchedEffect(Unit) { if (!ready) launcher.launch(requiredPermissions) }
-    // Returning from system settings may have changed permissions.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { ready = context.ready() }
 
     if (ready) {
-        CameraScreen()
+        CameraScreen(onRegisterVolumeShutter = onRegisterVolumeShutter)
     } else {
         PermissionScreen(
             onRequest = { launcher.launch(requiredPermissions) },
@@ -93,35 +101,82 @@ private fun PermissionScreen(onRequest: () -> Unit, onOpenSettings: () -> Unit) 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
-            .padding(32.dp),
+            .background(CanvasDark)
+            .padding(28.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
             Box(
                 modifier = Modifier
-                    .size(88.dp)
-                    .background(Orange.copy(alpha = 0.15f), CircleShape),
+                    .size(82.dp)
+                    .background(AccentDim, CircleShape)
+                    .border(1.dp, Accent.copy(alpha = 0.5f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.LocationOn, contentDescription = null, tint = Orange, modifier = Modifier.size(44.dp))
+                Icon(Icons.Filled.LocationOn, contentDescription = null, tint = Accent, modifier = Modifier.size(38.dp))
             }
-            Spacer(Modifier.height(24.dp))
-            Text("GeoCam TM-3", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(22.dp))
+            Text("GeoCam TM-3", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+            Spacer(Modifier.height(6.dp))
             Text(
-                "Izinkan kamera dan lokasi untuk mencetak waktu dan koordinat TM-3 di foto.\nTanpa login. Data tidak dikirim ke mana pun.",
-                color = Muted,
+                text = "KAMERA SURVEI TOPOGRAFI · OFFLINE",
+                color = Accent,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.sp,
+            )
+            Spacer(Modifier.height(14.dp))
+            Text(
+                "Buka kamera dan langsung jepret dengan koordinat TM-3 & WGS 84 berfilter presisi tinggi.",
+                color = TextMuted,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Spacer(Modifier.height(28.dp))
-            Button(onClick = onRequest, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                Text("Izinkan", fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(22.dp))
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(SurfaceElevated)
+                    .border(1.dp, BorderHairline, RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                PrivacyItem("Langsung jepret tanpa hambatan — akurasi GPS dihaluskan otomatis")
+                PrivacyItem("Konversi otomatis 16 zona TM-3 Indonesia (< 1 mm)")
+                PrivacyItem("100% offline, tanpa login, tanpa iklan, langsung ke DCIM/GeoCam")
             }
+
+            Spacer(Modifier.height(26.dp))
+            Button(
+                onClick = onRequest,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Accent,
+                    contentColor = Color(0xFF04140E),
+                ),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+            ) {
+                Text("Izinkan Kamera & GPS", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            }
+            Spacer(Modifier.height(6.dp))
             TextButton(onClick = onOpenSettings) {
-                Text("Buka pengaturan aplikasi", color = Muted)
+                Text("Buka pengaturan aplikasi", color = TextMuted)
             }
         }
+    }
+}
+
+@Composable
+private fun PrivacyItem(text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Filled.Check, contentDescription = null, tint = Accent, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(text, color = Color(0xFFDCE4EE), fontSize = 12.5.sp)
     }
 }

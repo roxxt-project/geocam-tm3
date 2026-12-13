@@ -3,19 +3,23 @@
 Kamera Android yang mencetak waktu, tanggal, alamat, dan koordinat **TM-3** (BPN) langsung di foto.
 
 - Tanpa login, tanpa iklan, **tanpa izin internet**.
+- **Langsung jepret** saat aplikasi dibuka; akurasi GPS dioptimalkan otomatis di belakang layar lewat *inverse-variance weighted averaging* + penolakan lonjakan *multipath*.
 - Zona TM-3 (46.2–54.1) dipilih otomatis dari GPS; akurasi konversi diuji terhadap PROJ (< 1 mm).
-- Foto tersimpan di `DCIM/GeoCam`, lengkap dengan EXIF GPS.
+- Pilihan format koordinat: **TM-3 + WGS 84**, **TM-3 saja**, atau **WGS 84 saja** (bisa diganti cepat langsung dari HUD).
+- **QR Code Google Maps** offline: dicetak langsung di foto (opsional) dan bisa ditampilkan sebagai modal QR live dari layar kamera untuk langsung di-scan ke Google Maps.
+- Kontrol lapangan: **Tombol Volume sebagai shutter fisik**, **Flash / Senter**, **Pinch-to-Zoom & preset 1×/2×**, **Tap-to-Focus**, **Quick Note +1 otomatis**, **Elevasi MSL/WGS84**, **Kompas Azimuth**, serta **Export Log Survei (CSV & GeoJSON)**.
+- Foto tersimpan di `DCIM/GeoCam` lengkap dengan EXIF kamera asli, EXIF GPS, elevasi, arah kompas, dan ringkasan TM-3.
 - Kotlin + Jetpack Compose + CameraX. Android 8.0 ke atas.
 
 ## Contoh stamp
 
 ```
-Sen, 26 Okt 2026  19:18:42 WIB
-TM-3 Zona 48.2
-X (E): 236.205,15 m
+Sen, 26 Okt 2026  19:18:42 WIB   [QR Code]
+TM-3 Zona 48.2                    Google
+X (E): 236.205,15 m                Maps
 Y (N): 817.191,18 m
 Lat/Long: -6.175392, 106.827153
-Akurasi: ±3,2 m
+Elev: 14,5 mdpl  ·  Arah: 045° TL
 Gambir, Jakarta Pusat
 Catatan: BT-01
 ```
@@ -71,8 +75,17 @@ Simpan `release.jks` dan passwordnya di tempat aman. Hilang = tidak bisa merilis
 | File | Isi |
 | --- | --- |
 | `geo/Tm3.kt` | Konversi WGS84 → TM-3 (deret Krüger orde 6) |
-| `location/LocationTracker.kt` | GPS (Fused, fallback GNSS tanpa Play Services) |
-| `stamp/StampText.kt` | Isi baris stamp |
-| `stamp/StampRenderer.kt` | Menggambar panel stamp di foto |
-| `stamp/PhotoSaver.kt` | Rotasi, EXIF, simpan ke galeri |
-| `ui/CameraScreen.kt` | Layar kamera |
+| `location/LocationFilter.kt` | Filter GPS *inverse-variance* & penolakan *multipath* |
+| `location/LocationTracker.kt` | GPS 500 ms (Fused, fallback GNSS, deteksi status provider) |
+| `location/AddressLookup.kt` | Reverse geocoding (API 33+ non-blocking & fallback, dengan timeout) |
+| `location/CompassTracker.kt` | Kompas azimuth terkompensasi portrait/landscape |
+| `stamp/Format.kt` | Formatter angka, koordinat, elevasi MSL, catatan `+1`, dan waktu |
+| `stamp/QrCode.kt` | Generator QR Code Google Maps 100% offline (ZXing) |
+| `stamp/StampText.kt` | Penyusun baris stamp & deskripsi EXIF |
+| `stamp/StampRenderer.kt` | Menggambar panel stamp + QR Code di foto |
+| `stamp/PhotoSaver.kt` | Rotasi, preservasi EXIF kamera + GPS/arah, simpan ke galeri |
+| `stamp/SurveyLog.kt` | Log survei offline & ekspor CSV / GeoJSON ke `Downloads/GeoCam` |
+| `ui/CameraScreen.kt` | Layar kamera, ViewPort WYSIWYG, shutter volume, & capture |
+| `ui/CameraComponents.kt` | Top bar, bottom coordinate strip, zoom, & instant shutter |
+| `ui/CameraDialogs.kt` | Quick Note `+1` & Modal QR Lokasi Google Maps |
+| `ui/SettingsDialog.kt` | Pengaturan format, resolusi, QR, & ekspor log survei |

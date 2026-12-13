@@ -28,8 +28,8 @@ android {
         applicationId = "id.geocam.tm3"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.1"
+        versionCode = 6
+        versionName = "1.4.0"
     }
 
     signingConfigs {
@@ -59,6 +59,10 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    androidResources {
+        localeFilters += listOf("id", "en")
     }
 
     packaging {
@@ -94,6 +98,7 @@ dependencies {
 
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("com.google.zxing:core:3.5.3")
 
     testImplementation("junit:junit:4.13.2")
 }

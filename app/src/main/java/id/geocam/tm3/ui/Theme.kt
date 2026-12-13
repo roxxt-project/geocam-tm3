@@ -5,34 +5,32 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-val Orange = Color(0xFFFF8A00)
-val Glass = Color(0x99000000)
-val Muted = Color(0xFFB4BCC8)
-val Good = Color(0xFF34C759)
-val Fair = Color(0xFFFFC233)
-val Poor = Color(0xFFFF4D4F)
+// Precision Topographic Dark Palette (Matte Graphite + Survey Mint-Emerald)
+val Accent = Color(0xFF00E5A0)
+val AccentDim = Color(0x2E00E5A0)
+val CanvasDark = Color(0xFF0B0E11)
+val SurfaceElevated = Color(0xFF13171C)
+val SurfaceSubtle = Color(0xFF1C222B)
+val DockScrim = Color(0xEB0B0E11)
+val OverlayScrim = Color(0xA80B0E11)
+val BorderHairline = Color(0x29FFFFFF)
+val TextPrimary = Color(0xFFF4F6F8)
+val TextMuted = Color(0xFF9AA6B8)
+val AlertRed = Color(0xFFFF5A5F)
 
 private val colors = darkColorScheme(
-    primary = Orange,
-    onPrimary = Color.Black,
-    secondary = Orange,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF161B22),
-    onSurface = Color.White,
-    surfaceContainerHigh = Color(0xFF1F252E),
-    error = Poor,
+    primary = Accent,
+    onPrimary = Color(0xFF04140E),
+    secondary = Accent,
+    background = CanvasDark,
+    onBackground = TextPrimary,
+    surface = SurfaceElevated,
+    onSurface = TextPrimary,
+    surfaceContainerHigh = SurfaceSubtle,
+    error = AlertRed,
 )
 
 @Composable
 fun GeoCamTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = colors, content = content)
-}
-
-/** Green ≤ 5 m, amber ≤ 10 m, red above. */
-fun accuracyColor(metres: Float?): Color = when {
-    metres == null -> Poor
-    metres <= 5f -> Good
-    metres <= 10f -> Fair
-    else -> Poor
 }
