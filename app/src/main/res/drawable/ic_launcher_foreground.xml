@@ -1,21 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Crosshair over a lens ring: "camera that knows where it is". Kept inside the 66dp safe zone. -->
+<!-- Topographic viewfinder brackets + geodetic reticle in Matte Graphite / Mint-Emerald theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Subtle elevated instrument dial -->
     <path
-        android:pathData="M35,54a19,19 0 1,0 38,0a19,19 0 1,0 -38,0"
-        android:strokeWidth="5"
-        android:strokeColor="#FFFF8A00"
+        android:pathData="M24,54a30,30 0 1,0 60,0a30,30 0 1,0 -60,0"
+        android:fillColor="#FF13171C" />
+    <path
+        android:pathData="M26,54a28,28 0 1,0 56,0a28,28 0 1,0 -56,0"
+        android:strokeWidth="1.2"
+        android:strokeColor="#3300E5A0"
         android:fillColor="#00000000" />
+
+    <!-- Four precision camera viewfinder corner brackets (Warm Ivory) -->
     <path
-        android:pathData="M54,28V40M54,68V80M28,54H40M68,54H80"
-        android:strokeWidth="5"
+        android:pathData="M31,42V33A2,2 0 0,1 33,31H42 M66,31H75A2,2 0 0,1 77,33V42 M77,66V75A2,2 0 0,1 75,77H66 M42,77H33A2,2 0 0,1 31,75V66"
+        android:strokeWidth="3.8"
         android:strokeLineCap="round"
-        android:strokeColor="#FFFF8A00" />
+        android:strokeLineJoin="round"
+        android:strokeColor="#FFF4F6F8"
+        android:fillColor="#00000000" />
+
+    <!-- Geodetic survey lens ring (Mint-Emerald) -->
     <path
-        android:pathData="M48,54a6,6 0 1,0 12,0a6,6 0 1,0 -12,0"
-        android:fillColor="#FFFFFFFF" />
+        android:pathData="M40.5,54a13.5,13.5 0 1,0 27,0a13.5,13.5 0 1,0 -27,0"
+        android:strokeWidth="3.6"
+        android:strokeColor="#FF00E5A0"
+        android:fillColor="#00000000" />
+
+    <!-- Cardinal survey crosshair ticks -->
+    <path
+        android:pathData="M54,35V42.5 M54,65.5V73 M35,54H42.5 M65.5,54H73"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF00E5A0" />
+
+    <!-- Precision center target point -->
+    <path
+        android:pathData="M49.8,54a4.2,4.2 0 1,0 8.4,0a4.2,4.2 0 1,0 -8.4,0"
+        android:fillColor="#FF00E5A0" />
 </vector>
