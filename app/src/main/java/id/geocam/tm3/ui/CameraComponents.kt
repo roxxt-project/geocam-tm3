@@ -297,7 +297,6 @@ internal fun BottomCoordinateStrip(
     modifier: Modifier = Modifier,
 ) {
     val tm3 = location?.let { Tm3.project(it.latitude, it.longitude) }
-    val showTm3 = coordinateFormat != CoordinateFormat.WGS84_ONLY && tm3 != null
     val shape = RoundedCornerShape(14.dp)
 
     Row(
@@ -331,7 +330,7 @@ internal fun BottomCoordinateStrip(
                         fontWeight = FontWeight.Medium,
                     )
                 }
-                showTm3 && tm3 != null -> {
+                coordinateFormat != CoordinateFormat.WGS84_ONLY && tm3 != null -> {
                     CoordLine("E", Format.metres(tm3.easting, decimalComma), "m")
                     CoordLine("N", Format.metres(tm3.northing, decimalComma), "m")
                     if (coordinateFormat == CoordinateFormat.TM3_AND_WGS84) {

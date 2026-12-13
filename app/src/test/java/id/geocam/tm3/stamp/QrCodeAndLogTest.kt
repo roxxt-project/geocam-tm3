@@ -65,7 +65,7 @@ class QrCodeAndLogTest {
 
         val csv = SurveyLog.toCsv(listOf(record))
         assertTrue(csv.contains("tm3_zone,tm3_easting,tm3_northing"))
-        assertTrue(csv.contains(",48.2,236205.153,817191.178,-6.175392,106.827153,14.50,msl,45.0,\"Gambir, Jakarta Pusat\",BT-01,https://maps.google.com/?q=-6.175392,106.827153"))
+        assertTrue(csv.contains(",48.2,236205.153,817191.178,-6.175392,106.827153,14.50,msl,45.0,\"Gambir, Jakarta Pusat\",BT-01,\"https://maps.google.com/?q=-6.175392,106.827153\""))
 
         val geoJson = SurveyLog.toGeoJson(listOf(record))
         assertTrue(geoJson.contains("\"type\": \"FeatureCollection\""))
